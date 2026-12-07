@@ -1,35 +1,35 @@
-# Projekt - Kalkylator API med Docker
+# Notes API with JWT and Docker
 
-## Förutsättningar
+A Spring Boot REST API for creating, reading, updating and deleting notes, with user registration and JWT-based login. Built as a course assignment (Java course, Campus Mölndal, 2024); the assignment brief is in [requirements.md](requirements.md).
 
-Att ni installerat relevanta programvaror och verktyg som används i kursen.
+## Features
 
-## Kravspecifikation
+- `POST /auth/signup` and `POST /auth/login` (returns a JWT)
+- `/notes`: CRUD endpoints for notes, plus `GET /notes/with-username`
+- `/users`: list users and look up a user by email
+- Swagger UI via springdoc
+- Controller tests with Spring Boot Test and Spring Security Test
 
-För att projektet ska bli godkänt ska följande krav i filen [requirements.md](requirements.md)
-vara uppfyllda.
+## Tech stack
 
-## Rättning
+Java 21, Spring Boot 3.3 (Web, Data JPA, Security, Validation), jjwt, MySQL, Maven, Docker.
 
-- Rättning kommer ske automatiskt i pipelinen.
-- Ni ska lämna in en inlämningsrapport i en markdown fil som
-  heter [`personal_reflections.md`](documentation/personal_reflections.md) i mappen `documentation`.
+## Running locally
 
-## Sista inlämningstid
+1. Start a MySQL server with a database named `notes`.
+2. Fill in the empty values in `src/main/resources/application.properties`: `DATABASE_USER`, `DATABASE_PASSWORD`, `server.port` and `security.jwt.secret-key`.
+3. Run:
 
-Lämna in uppgiften senast den `2024-06-14` kl. `23:59:59`.
+```bash
+./mvnw spring-boot:run
+```
 
-* Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
-* Om ni inte lämnar in något alls får ni IG på er inlämning.
-* Om ni inte lämnar in i tid är högsta möjliga betyg G.
-* Inlämningar ska ske via SchoolHub´s plattform på [gitlab.dsve.se](https://gitlab.dsve.se/)
+Example requests are in [generated-requests.http](generated-requests.http). Docker notes (in Swedish) are in [docker_instructions.md](docker_instructions.md).
 
-## Frågor
+## Status
 
-Återkom till utbildaren via Google Meet/Teams/Discord eller maila mig på `marmed02@gafe.molndal.se`.
+Course exercise, not maintained. The Dockerfile in this repository is malformed and `docker-compose.yml` is empty, so the Docker setup does not work as committed.
 
-_OBS! Är det frågor som fler än du själv har nytta av att få svar på, använd er av Discord kanalen för frågor och svar._
+## Licence
 
-## Licens
-
-Licensen finns i filen [LICENSE.md](LICENSE).
+See [LICENSE](LICENSE).
